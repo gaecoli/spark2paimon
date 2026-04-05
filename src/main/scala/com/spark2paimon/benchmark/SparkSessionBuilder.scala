@@ -4,6 +4,12 @@ import org.apache.spark.sql.SparkSession
 
 object SparkSessionBuilder {
 
+  /**
+   * Build a SparkSession configured with Paimon catalog.
+   *
+   * @param warehousePath local or HDFS path for Paimon warehouse
+   * @param local         if true, run in local[*] mode (for testing)
+   */
   def build(warehousePath: String, local: Boolean = false): SparkSession = {
     val builder = SparkSession.builder()
       .appName("Spark2Paimon-Benchmark")
