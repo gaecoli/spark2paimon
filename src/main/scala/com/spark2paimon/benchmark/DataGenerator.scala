@@ -5,7 +5,6 @@ import org.apache.spark.sql.functions._
 import org.apache.spark.sql.types._
 
 object DataGenerator {
-
   def generate(spark: SparkSession, count: Long): DataFrame = {
     spark.range(count)
       .toDF("id")
